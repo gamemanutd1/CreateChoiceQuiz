@@ -1,59 +1,64 @@
-# CreateChoiceFE
+# Create Choice App (ระบบสร้างข้อสอบ)
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+แอปพลิเคชันสำหรับสร้างและจัดการชุดข้อสอบ พัฒนาด้วย **Angular (Standalone Components)** และตกแต่งหน้าตาด้วย **Tailwind CSS** มีการแยกโครงสร้าง Component อย่างเป็นระบบ 
 
-## Development server
+## ฟีเจอร์หลัก (Key Features)
 
-To start a local development server, run:
+* **สร้างคำถามและตัวเลือกแบบ Dynamic**: สามารถเพิ่มหรือลบตัวเลือก (Choices) ได้อย่างอิสระ (ระบบล็อกขั้นต่ำไว้ที่ 2 ตัวเลือกอัตโนมัติ)
+* **ระบบเลือกคำตอบที่ถูกต้อง**: เลือกข้อที่ถูกต้องผ่าน Radio Button ได้ 1 ข้อต่อ 1 คำถาม
+* **ระบบป้องกันความผิดพลาด (State Management)**: 
+    * เมื่อลบตัวเลือกที่ถูกติ๊กเป็น "คำตอบที่ถูก" ไว้ ระบบจะทำการรีเซ็ตสเตตัสเพื่อป้องกัน Data Error
+    * ระบบ Focus ช่องกรอกข้อมูลพิมพ์ได้อย่างต่อเนื่องไม่มีสะดุด
+* **Component-Driven Architecture**: แยกหน้าที่การทำงานออกเป็น Form Component, List Component และ Model ชัดเจน
+* **Clean & Responsive UI**: ดีไซน์สไตล์มินิมัล สบายตาด้วยสี Slate, Indigo และ Emerald รองรับการแสดงผลทั้งหน้าจอคอมพิวเตอร์และมือถือ
 
-```bash
+---
+
+## เทคโนโลยีที่ใช้ (Tech Stack)
+
+* **Frontend Framework:** Angular (v17+) ด้วยรูปแบบ Standalone Component
+* **Styling:** Tailwind CSS
+* **Testing:** Jasmine & Angular TestBed
+
+---
+
+## 📂 โครงสร้างโฟลเดอร์ (Project Structure)
+
+```text
+src/app/
+├── components/
+│   ├── question-form/         # ฟอร์มกรอกคำถามและตัวเลือก
+│   ├── question-list/         # รายการแสดงข้อสอบที่สร้างแล้ว
+├── models/
+│   └── question.model.ts      # โครงสร้างข้อมูล (Interface) ของข้อสอบ
+├── app.component.ts           # Parent Component ควบคุม State หลัก
+└── app.config.ts              # ตั้งค่าแอปพลิเคชัน
+```
+
+## เริ่มต้นใช้งานโปรเจกต์ (Getting Started)
+1. ติดตั้ง Dependencies
+เปิด Terminal ในโฟลเดอร์โปรเจกต์แล้วรันคำสั่ง:
+
+```text
+Bash
+npm install
+```
+
+2. รันโปรเจกต์ (Development Server)
+รันคำสั่งด้านล่างนี้เพื่อเปิดใช้งานเซิร์ฟเวอร์จำลอง:
+
+```text
+Bash
 ng serve
 ```
+จากนั้นเปิดเบราว์เซอร์ไปที่ http://localhost:4200/
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## การทดสอบระบบ (Unit Testing)
+โปรเจกต์นี้มาพร้อมกับการเขียน Unit Test ครอบคลุมการทำงานหลักทั้งหมด เช่น การแสดงข้อมูลที่ถูกต้อง, การเพิ่ม/ลบตัวเลือก และ การป้องกัน Form Validation
 
-## Code scaffolding
+รันการทดสอบทั้งหมดผ่านคำสั่ง:
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
+```text
+Bash
 ng test
 ```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
