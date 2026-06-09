@@ -1,0 +1,55 @@
+<div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 min-h-[500px]">
+  <div class="flex justify-between items-center mb-6">
+    <h2 class="text-xl font-bold text-slate-700 flex items-center gap-2">
+      <span class="w-2 h-6 bg-emerald-500 rounded-full"></span>
+      รายการข้อสอบทั้งหมด
+    </h2>
+    <span class="px-3 py-1 bg-slate-100 text-slate-600 rounded-full text-xs font-bold">
+      {{ questions.length }} ข้อ
+    </span>
+  </div>
+
+  <div *ngIf="questions.length === 0" class="flex flex-col items-center justify-center py-20 text-slate-400">
+    <svg xmlns="http://www.w3.org/2000/svg" class="h-16 w-16 mb-4 text-slate-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+    </svg>
+    <p class="text-sm">ยังไม่มีการสร้างข้อสอบในระบบ</p>
+    <p class="text-xs text-slate-400 mt-1">เริ่มสร้างโดยกรอกข้อมูลที่ฟอร์มด้านขวามือ</p>
+  </div>
+
+  <div class="space-y-6">
+    <div *ngFor="let q of questions; let idx = index" class="p-5 bg-slate-50 rounded-xl border border-slate-200/60 relative group">
+      
+      <button 
+        (click)="delete(q.id)"
+        class="absolute top-4 right-4 p-1.5 bg-white text-slate-400 hover:text-red-500 rounded-lg border border-slate-100 shadow-sm opacity-0 group-hover:opacity-100 transition-opacity"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+        </svg>
+      </button>
+
+      <div class="flex gap-3">
+        <span class="font-bold text-indigo-600 text-lg">ข้อ {{ idx + 1 }}.</span>
+        <div class="flex-1">
+          <p class="font-semibold text-slate-800 text-base mb-3 leading-relaxed">{{ q.text }}</p>
+          
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+            <div 
+              *ngFor="let choice of q.choices; let choiceIdx = index"
+              [class]="choiceIdx === q.correctAnswerIndex ? 'bg-emerald-50 border-emerald-200 text-emerald-800 font-medium px-4 py-2.5 rounded-lg border text-sm flex items-center gap-2' : 'bg-white border-slate-200 text-slate-600 px-4 py-2.5 rounded-lg border text-sm flex items-center gap-2'"
+            >
+              <span *ngIf="choiceIdx === q.correctAnswerIndex" class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+              <span *ngIf="choiceIdx !== q.correctAnswerIndex" class="text-slate-400 font-mono text-xs">{{ choiceIdx + 1 }})</span>
+              {{ choice }}
+              <span *ngIf="choiceIdx === q.correctAnswerIndex" class="ml-auto text-[10px] bg-emerald-600 text-white px-1.5 py-0.5 rounded font-normal">
+                คำตอบที่ถูก
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
